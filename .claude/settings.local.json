@@ -5,7 +5,10 @@
       "Bash(mkdir:*)",
       "Bash(npm run dev:*)",
       "Bash(pkill:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(gh repo create:*)",
+      "WebFetch(domain:todoschool.com)",
+      "Bash(npx tsc:*)"
     ],
     "deny": []
   }

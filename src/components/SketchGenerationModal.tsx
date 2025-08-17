@@ -178,38 +178,51 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
   };
 
   return (
-    <div className="fixed inset-0 bg-black/5 flex items-center justify-center p-4 z-50">
-      <div className="bg-white rounded-2xl overflow-hidden relative" style={{ width: 'min(80dvh, 720px)', height: 'min(80dvh, 720px)' }}>
+    <div className="fixed inset-0 bg-black/20 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-3xl overflow-hidden relative shadow-2xl border-4 border-red-100" style={{ width: 'min(80dvh, 720px)', height: 'min(80dvh, 720px)' }}>
         <button
           onClick={handleClose}
-          className="absolute top-2 right-2 w-10 h-10 bg-gray-700 hover:bg-gray-600 text-white rounded-full flex items-center justify-center transition-colors z-10"
+          className="absolute top-4 right-4 w-12 h-12 bg-gradient-to-br from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 text-white rounded-full flex items-center justify-center transition-all duration-200 z-10 shadow-lg hover:shadow-xl transform hover:scale-105"
         >
-          <X size={24} />
+          <X size={20} />
         </button>
 
         <div className="p-6 h-full overflow-y-auto">
           {state.step === 'input' && (
-            <div className="space-y-6 h-full flex flex-col justify-between">
-              <div className="text-center">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">
+            <div className="space-y-8 h-full flex flex-col justify-between">
+              <div className="text-center pt-4">
+                <div className="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-white">
+                    <path d="M3 3h18v18H3z" fill="currentColor" fillOpacity="0.2"/>
+                    <path d="M3 3l18 18M21 3L3 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                </div>
+                <h2 className="text-3xl font-bold text-slate-800 mb-3 tracking-tight">
                   무엇을 그려볼까요?
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-slate-600 text-lg">
                   아래 예시를 참고하거나 자유롭게 입력해보세요
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                    인기 캐릭터
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex items-center space-x-3 mb-3">
+                    <div className="w-6 h-6 bg-gradient-to-br from-red-400 to-pink-400 rounded-lg flex items-center justify-center">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-white">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-800">
+                      인기 캐릭터
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
                     {characterExamples.map((example) => (
                       <button
                         key={example}
                         onClick={() => handleExampleClick(example)}
-                        className="px-3 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors"
+                        className="px-4 py-3 bg-gradient-to-br from-red-100 to-pink-100 text-red-700 rounded-2xl hover:from-red-200 hover:to-pink-200 transition-all duration-200 font-medium shadow-sm hover:shadow-md transform hover:scale-105"
                       >
                         {example}
                       </button>
@@ -218,15 +231,22 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">
-                    자유로운 상상
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex items-center space-x-3 mb-3">
+                    <div className="w-6 h-6 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-white">
+                        <circle cx="12" cy="12" r="10" fill="currentColor"/>
+                      </svg>
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-800">
+                      자유로운 상상
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
                     {generalExamples.map((example) => (
                       <button
                         key={example}
                         onClick={() => handleExampleClick(example)}
-                        className="px-3 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition-colors"
+                        className="px-4 py-3 bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-700 rounded-2xl hover:from-blue-200 hover:to-indigo-200 transition-all duration-200 font-medium shadow-sm hover:shadow-md transform hover:scale-105"
                       >
                         {example}
                       </button>
@@ -235,34 +255,41 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
                 </div>
               </div>
 
-              <textarea
-                value={state.prompt}
-                onChange={(e) => setState(prev => ({ ...prev, prompt: e.target.value }))}
-                placeholder="여기에 그리고 싶은 것을 입력해주세요..."
-                className="w-full h-24 p-4 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none resize-none text-gray-900 bg-white"
-              />
+              <div className="space-y-4">
+                <textarea
+                  value={state.prompt}
+                  onChange={(e) => setState(prev => ({ ...prev, prompt: e.target.value }))}
+                  placeholder="여기에 그리고 싶은 것을 입력해주세요..."
+                  className="w-full h-28 p-5 border-3 border-slate-200 rounded-2xl focus:border-red-400 focus:outline-none resize-none text-slate-800 bg-gradient-to-br from-slate-50 to-white text-lg shadow-inner"
+                />
 
-              {state.error && (
-                <p className="text-red-500 text-center">{state.error}</p>
-              )}
+                {state.error && (
+                  <p className="text-red-500 text-center font-medium">{state.error}</p>
+                )}
 
-              <button
-                onClick={handleGenerate}
-                disabled={!state.prompt.trim()}
-                className="w-full bg-purple-600 hover:bg-purple-700 disabled:bg-gray-300 text-white py-4 rounded-lg font-semibold text-lg transition-colors"
-              >
-                만들기
-              </button>
+                <button
+                  onClick={handleGenerate}
+                  disabled={!state.prompt.trim()}
+                  className="w-full bg-gradient-to-r from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 disabled:from-slate-300 disabled:to-slate-400 text-white py-5 rounded-2xl font-bold text-xl transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:transform-none disabled:shadow-none"
+                >
+                  만들기
+                </button>
+              </div>
             </div>
           )}
 
           {state.step === 'imageSelect' && (
             <div className="h-full flex flex-col">
-              <div className="text-center mb-4">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">
+              <div className="text-center mb-6 pt-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white">
+                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h2 className="text-2xl font-bold text-slate-800 mb-3 tracking-tight">
                   혹시 이 중에 찾는 이미지가 있나요?
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-slate-600 text-lg">
                   마음에 드는 이미지가 있으면 눌러주세요
                 </p>
               </div>
@@ -300,7 +327,7 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
 
               <button
                 onClick={handleNotCharacter}
-                className="w-full bg-gray-600 hover:bg-gray-700 text-white py-3 rounded-lg font-medium transition-colors"
+                className="w-full bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white py-4 rounded-2xl font-bold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
               >
                 상상으로 만들어주세요!
               </button>
@@ -309,20 +336,27 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
 
           {state.step === 'loading' && (
             <div className="h-full flex flex-col items-center justify-center py-20">
-              <Loader2 className="w-16 h-16 text-purple-600 animate-spin mb-4" />
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">
+              <div className="w-20 h-20 bg-gradient-to-br from-red-400 to-pink-400 rounded-3xl flex items-center justify-center mb-6">
+                <Loader2 className="w-10 h-10 text-white animate-spin" />
+              </div>
+              <h2 className="text-3xl font-bold text-slate-800 mb-3 tracking-tight">
                 스케치를 만들고 있어요
               </h2>
-              <p className="text-gray-600">
+              <p className="text-slate-600 text-lg">
                 잠시만 기다려주세요...
               </p>
             </div>
           )}
 
           {state.step === 'result' && state.generatedSketch && (
-            <div className="space-y-6 h-full flex flex-col justify-between">
-              <div className="text-center">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">
+            <div className="space-y-8 h-full flex flex-col justify-between">
+              <div className="text-center pt-4">
+                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-white">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <h2 className="text-3xl font-bold text-slate-800 mb-3 tracking-tight">
                   스케치가 완성되었어요!
                 </h2>
               </div>
@@ -341,7 +375,7 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
               <div className="flex gap-4">
                 <button
                   onClick={resetState}
-                  className="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-3 rounded-lg font-medium transition-colors"
+                  className="flex-1 bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white py-4 rounded-2xl font-bold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   다시 만들기
                 </button>
@@ -352,7 +386,7 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
                       handleClose();
                     }
                   }}
-                  className="flex-1 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium transition-colors"
+                  className="flex-1 bg-gradient-to-r from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 text-white py-4 rounded-2xl font-bold text-lg transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
                 >
                   색칠하러 가기
                 </button>
