@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { X, Loader2 } from 'lucide-react';
 import Image from 'next/image';
-import { SketchGenerationState } from '../types';
-import { checkIfCharacter, searchImages, generateSketchFromImage, generateSketchFromText, translateText } from '../lib/api';
+import { SketchGenerationState } from '@/types';
+import { checkIfCharacter, searchImages, generateSketchFromImage, generateSketchFromText, translateText } from '@/lib/api';
 
 interface Props {
   isOpen: boolean;
@@ -294,8 +294,9 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
                     <Image
                       src={result.thumbnailURL}
                       alt={result.title}
-                      fill
-                      className="object-cover"
+                      width={150}
+                      height={150}
+                      className="w-full h-full object-cover"
                       onError={(e) => {
                         console.log('Image failed to load:', result.thumbnailURL);
                         const target = e.currentTarget as HTMLImageElement;
@@ -340,23 +341,24 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
           {state.step === 'result' && state.generatedSketch && (
             <div className="space-y-8 h-full flex flex-col justify-between">
               <div className="text-center pt-4">
-                <div className="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-white">
-                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </div>
+                {/*<div className="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">*/}
+                {/*  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-white">*/}
+                {/*    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>*/}
+                {/*  </svg>*/}
+                {/*</div>*/}
                 <h2 className="text-3xl font-bold text-slate-800 mb-3 tracking-tight">
                   스케치가 완성되었어요!
                 </h2>
               </div>
 
               <div className="flex justify-center">
-                <div className="relative max-w-full max-h-[420px] aspect-square">
+                <div className="relative w-full max-w-[420px] max-h-[420px]">
                   <Image
                     src={state.generatedSketch}
                     alt="Generated sketch"
-                    fill
-                    className="object-contain rounded-lg shadow-lg"
+                    width={420}
+                    height={420}
+                    className="w-full h-auto object-contain rounded-lg shadow-lg"
                   />
                 </div>
               </div>

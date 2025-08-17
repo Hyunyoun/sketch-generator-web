@@ -59,13 +59,7 @@ export default function Home() {
         <div className="max-w-[1120px] mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-todo-red-400 to-todo-pink-400 rounded-xl flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white">
-                  <path d="M3 3h18v18H3z" fill="currentColor" fillOpacity="0.2"/>
-                  <path d="M3 3l18 18M21 3L3 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                </svg>
-              </div>
-              <h1 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">TODO 스케치</h1>
+              <h1 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">스케치 만들기</h1>
             </div>
 
             <button className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 hover:from-blue-500 hover:to-indigo-600 flex items-center justify-center transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105">
@@ -111,7 +105,7 @@ export default function Home() {
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
               </svg>
             </div>
-            <h2 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">내 작품 ({userSketches.length})</h2>
+            <h2 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">내 그림</h2>
           </div>
 
           <div className="overflow-x-auto">
@@ -124,7 +118,7 @@ export default function Home() {
                 >
                   <Plus
                     size={48}
-                    className="text-todo-red-400 group-hover:text-todo-red-500 transition-colors"
+                    className="text-gray-600 group-hover:text-gray-500 transition-colors"
                   />
                 </button>
               </div>
@@ -139,13 +133,14 @@ export default function Home() {
                     <Image
                       src={sketch.imageUrl}
                       alt={sketch.prompt}
-                      fill
-                      className="object-cover"
+                      width={128}
+                      height={128}
+                      className="w-full h-full object-cover"
                     />
                   </div>
                 </div>
               ))}
-              
+
               {/* 빈 상태 메시지 */}
               {userSketches.length === 0 && (
                 <div className="flex-none">

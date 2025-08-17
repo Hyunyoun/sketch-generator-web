@@ -51,14 +51,6 @@ function ColorPageContent() {
             >
               <ArrowLeft size={20} />
             </button>
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-white">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
-                </svg>
-              </div>
-              <h1 className="text-xl font-bold text-slate-800 tracking-tight">색칠하기</h1>
-            </div>
           </div>
         </div>
       </header>
@@ -68,19 +60,15 @@ function ColorPageContent() {
         <div className="flex items-center justify-center min-h-[calc(100vh-140px)]">
           <div className="w-full max-w-4xl">
             <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-red-100">
-              <div className="aspect-square relative p-8">
-                <div className="relative w-full h-full bg-gradient-to-br from-slate-50 to-white rounded-2xl overflow-hidden">
+              <div className="relative p-8">
+                <div className="w-full bg-gradient-to-br from-slate-50 to-white rounded-2xl overflow-hidden p-4">
                   <Image
                     src={sketch.imageUrl}
                     alt={sketch.prompt}
-                    fill
-                    className="object-contain p-4"
+                    width={800}
+                    height={800}
+                    className="w-full h-auto object-contain"
                   />
-                </div>
-              </div>
-              <div className="px-8 pb-6">
-                <div className="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-4">
-                  <p className="text-slate-700 font-medium text-center">{sketch.prompt}</p>
                 </div>
               </div>
             </div>
