@@ -191,12 +191,6 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
           {state.step === 'input' && (
             <div className="space-y-8 h-full flex flex-col justify-between">
               <div className="text-center pt-4">
-                <div className="w-16 h-16 bg-gradient-to-br from-red-400 to-pink-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" className="text-white">
-                    <path d="M3 3h18v18H3z" fill="currentColor" fillOpacity="0.2"/>
-                    <path d="M3 3l18 18M21 3L3 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-                  </svg>
-                </div>
                 <h2 className="text-3xl font-bold text-slate-800 mb-3 tracking-tight">
                   무엇을 그려볼까요?
                 </h2>
@@ -281,11 +275,6 @@ export function SketchGenerationModal({ isOpen, onClose, onSketchGenerated, onRe
           {state.step === 'imageSelect' && (
             <div className="h-full flex flex-col">
               <div className="text-center mb-6 pt-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-white">
-                    <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" fill="currentColor"/>
-                  </svg>
-                </div>
                 <h2 className="text-2xl font-bold text-slate-800 mb-3 tracking-tight">
                   혹시 이 중에 찾는 이미지가 있나요?
                 </h2>

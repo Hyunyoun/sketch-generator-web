@@ -18,7 +18,9 @@ export default function Home() {
   const [userSketches, setUserSketches] = useState<Sketch[]>([]);
 
   useEffect(() => {
-    setUserSketches(sketchStorage.getSketches());
+    const sketches = sketchStorage.getSketches();
+    console.log('Loaded sketches:', sketches);
+    setUserSketches(sketches);
   }, []);
 
   useEffect(() => {
@@ -34,8 +36,14 @@ export default function Home() {
   }, [isModalOpen]);
 
   const handleSketchGenerated = (imageUrl: string, prompt: string) => {
+    console.log('Generating sketch:', imageUrl, prompt);
     const newSketch = sketchStorage.addSketch(imageUrl, prompt);
-    setUserSketches(prev => [newSketch, ...prev]);
+    console.log('New sketch created:', newSketch);
+    setUserSketches(prev => {
+      const updated = [newSketch, ...prev];
+      console.log('Updated sketches:', updated);
+      return updated;
+    });
     return newSketch.id;
   };
 
@@ -103,7 +111,7 @@ export default function Home() {
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" fill="currentColor"/>
               </svg>
             </div>
-            <h2 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">내 작품</h2>
+            <h2 className="text-2xl font-display font-semibold text-slate-800 tracking-tight">내 작품 ({userSketches.length})</h2>
           </div>
 
           <div className="overflow-x-auto">
@@ -137,6 +145,15 @@ export default function Home() {
                   </div>
                 </div>
               ))}
+              
+              {/* 빈 상태 메시지 */}
+              {userSketches.length === 0 && (
+                <div className="flex-none">
+                  <div className="w-32 h-32 bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl border-2 border-slate-200 flex items-center justify-center">
+                    <p className="text-slate-500 text-sm text-center px-2">첫 작품을<br/>만들어보세요!</p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -145,7 +162,7 @@ export default function Home() {
         {categories.map((category, index) => {
           const gradients = [
             'from-blue-400 to-indigo-500',
-            'from-green-400 to-emerald-500', 
+            'from-green-400 to-emerald-500',
             'from-purple-400 to-violet-500',
             'from-orange-400 to-amber-500'
           ];
